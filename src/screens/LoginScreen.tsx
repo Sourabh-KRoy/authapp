@@ -39,42 +39,54 @@ export function LoginScreen({ onSubmit, onGoToRegister }: LoginScreenProps) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Login</Text>
+      <View style={styles.brandBlock}>
+        <Text style={styles.brandAccent}>AUTHENTICATOR</Text>
+        <Text style={styles.title}>Sign In</Text>
+        <Text style={styles.subTitle}>
+          Secure access with email and password
+        </Text>
+      </View>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Email"
-        keyboardType="email-address"
-        autoCapitalize="none"
-        value={email}
-        onChangeText={setEmail}
-      />
+      <View style={styles.card}>
+        <Text style={styles.label}>Email</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="name@example.com"
+          placeholderTextColor="#9ca3af"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          value={email}
+          onChangeText={setEmail}
+        />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        secureTextEntry
-        value={password}
-        onChangeText={setPassword}
-      />
+        <Text style={styles.label}>Password</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Enter password"
+          placeholderTextColor="#9ca3af"
+          secureTextEntry
+          value={password}
+          onChangeText={setPassword}
+        />
 
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+        {error ? <Text style={styles.error}>{error}</Text> : null}
 
-      <Pressable
-        style={styles.primaryButton}
-        onPress={handleLogin}
-        disabled={loading}
-      >
-        {loading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.primaryButtonText}>Login</Text>
-        )}
-      </Pressable>
+        <Pressable
+          style={styles.primaryButton}
+          onPress={handleLogin}
+          disabled={loading}
+        >
+          {loading ? (
+            <ActivityIndicator color="#111827" />
+          ) : (
+            <Text style={styles.primaryButtonText}>Login</Text>
+          )}
+        </Pressable>
 
-      <Pressable onPress={onGoToRegister}>
-        <Text style={styles.link}>No account? Register</Text>
-      </Pressable>
+        <Pressable style={styles.linkButton} onPress={onGoToRegister}>
+          <Text style={styles.link}>No account? Create one</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -84,42 +96,75 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     padding: 20,
-    backgroundColor: '#f4f7ff',
+    backgroundColor: '#0b1220',
+  },
+  brandBlock: {
+    marginBottom: 18,
+  },
+  brandAccent: {
+    color: '#fb923c',
+    letterSpacing: 1.5,
+    fontWeight: '700',
+    fontSize: 12,
   },
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: '700',
-    marginBottom: 20,
-    color: '#1f2a44',
+    marginTop: 4,
+    color: '#f9fafb',
+  },
+  subTitle: {
+    marginTop: 6,
+    color: '#9ca3af',
+  },
+  card: {
+    backgroundColor: '#111827',
+    borderWidth: 1,
+    borderColor: '#374151',
+    borderRadius: 18,
+    padding: 16,
+  },
+  label: {
+    color: '#d1d5db',
+    marginBottom: 8,
+    fontWeight: '600',
   },
   input: {
     borderWidth: 1,
-    borderColor: '#cbd5e1',
-    borderRadius: 10,
+    borderColor: '#4b5563',
+    borderRadius: 12,
     paddingHorizontal: 12,
-    paddingVertical: 10,
-    marginBottom: 12,
-    backgroundColor: '#fff',
+    paddingVertical: 11,
+    marginBottom: 14,
+    backgroundColor: '#1f2937',
+    color: '#f9fafb',
   },
   error: {
-    color: '#b91c1c',
+    color: '#fecaca',
+    backgroundColor: '#3a1212',
+    borderRadius: 10,
+    padding: 10,
     marginBottom: 12,
   },
   primaryButton: {
-    backgroundColor: '#2563eb',
-    paddingVertical: 12,
-    borderRadius: 10,
+    backgroundColor: '#fb923c',
+    paddingVertical: 13,
+    borderRadius: 12,
     alignItems: 'center',
-    marginBottom: 12,
+    marginTop: 4,
   },
   primaryButtonText: {
-    color: '#fff',
+    color: '#111827',
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
+  },
+  linkButton: {
+    marginTop: 14,
+    alignItems: 'center',
   },
   link: {
-    color: '#2563eb',
+    color: '#fdba74',
     textAlign: 'center',
-    marginTop: 8,
+    fontWeight: '600',
   },
 });

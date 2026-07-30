@@ -40,37 +40,42 @@ export function OtpScreen({ email, onSubmit, onBackToLogin }: OtpScreenProps) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Two-Factor Verification</Text>
-      <Text style={styles.subtitle}>
-        Enter 6 digit authenticator code for {email}
-      </Text>
+      <View style={styles.brandBlock}>
+        <Text style={styles.brandAccent}>AUTHENTICATOR</Text>
+        <Text style={styles.title}>Verify OTP</Text>
+        <Text style={styles.subtitle}>Enter the 6 digit code for {email}</Text>
+      </View>
 
-      <TextInput
-        style={styles.input}
-        placeholder="123456"
-        keyboardType="number-pad"
-        maxLength={6}
-        value={otp}
-        onChangeText={setOtp}
-      />
+      <View style={styles.card}>
+        <Text style={styles.label}>One-Time Password</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="123456"
+          placeholderTextColor="#9ca3af"
+          keyboardType="number-pad"
+          maxLength={6}
+          value={otp}
+          onChangeText={setOtp}
+        />
 
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+        {error ? <Text style={styles.error}>{error}</Text> : null}
 
-      <Pressable
-        style={styles.primaryButton}
-        onPress={handleVerify}
-        disabled={loading}
-      >
-        {loading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.primaryButtonText}>Verify OTP</Text>
-        )}
-      </Pressable>
+        <Pressable
+          style={styles.primaryButton}
+          onPress={handleVerify}
+          disabled={loading}
+        >
+          {loading ? (
+            <ActivityIndicator color="#111827" />
+          ) : (
+            <Text style={styles.primaryButtonText}>Verify OTP</Text>
+          )}
+        </Pressable>
 
-      <Pressable onPress={onBackToLogin}>
-        <Text style={styles.link}>Back to Login</Text>
-      </Pressable>
+        <Pressable style={styles.linkButton} onPress={onBackToLogin}>
+          <Text style={styles.link}>Back to Login</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -80,48 +85,79 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     padding: 20,
-    backgroundColor: '#f4f7ff',
+    backgroundColor: '#0b1220',
+  },
+  brandBlock: {
+    marginBottom: 18,
+  },
+  brandAccent: {
+    color: '#fb923c',
+    letterSpacing: 1.5,
+    fontWeight: '700',
+    fontSize: 12,
   },
   title: {
-    fontSize: 26,
+    fontSize: 32,
     fontWeight: '700',
-    marginBottom: 8,
-    color: '#1f2a44',
+    marginTop: 4,
+    color: '#f9fafb',
   },
   subtitle: {
-    marginBottom: 16,
-    color: '#334155',
+    marginTop: 6,
+    color: '#9ca3af',
+  },
+  card: {
+    marginTop: 16,
+    backgroundColor: '#111827',
+    borderWidth: 1,
+    borderColor: '#374151',
+    borderRadius: 18,
+    padding: 16,
+  },
+  label: {
+    color: '#d1d5db',
+    marginBottom: 8,
+    fontWeight: '600',
   },
   input: {
     borderWidth: 1,
-    borderColor: '#cbd5e1',
-    borderRadius: 10,
+    borderColor: '#4b5563',
+    borderRadius: 12,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 11,
     marginBottom: 12,
-    backgroundColor: '#fff',
+    backgroundColor: '#1f2937',
+    color: '#f9fafb',
     letterSpacing: 4,
     fontSize: 18,
+    textAlign: 'center',
   },
   error: {
-    color: '#b91c1c',
+    color: '#fecaca',
+    backgroundColor: '#3a1212',
+    borderRadius: 10,
+    padding: 10,
     marginBottom: 12,
   },
   primaryButton: {
-    backgroundColor: '#2563eb',
-    paddingVertical: 12,
-    borderRadius: 10,
+    backgroundColor: '#fb923c',
+    paddingVertical: 13,
+    borderRadius: 12,
     alignItems: 'center',
-    marginBottom: 12,
+    marginTop: 4,
   },
   primaryButtonText: {
-    color: '#fff',
+    color: '#111827',
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
+  },
+  linkButton: {
+    marginTop: 14,
+    alignItems: 'center',
   },
   link: {
-    color: '#2563eb',
+    color: '#fdba74',
     textAlign: 'center',
-    marginTop: 8,
+    fontWeight: '600',
   },
 });

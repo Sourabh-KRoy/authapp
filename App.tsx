@@ -123,7 +123,7 @@ function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle="light-content" />
       <SafeAreaView style={styles.container}>{appBody}</SafeAreaView>
     </SafeAreaProvider>
   );
